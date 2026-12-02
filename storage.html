@@ -479,247 +479,6 @@
       gap: 6px;
     }
 
-    /* ── Unit card modal system ─────────────────────── */
-    .unit-card {
-      cursor: pointer;
-    }
-
-    .unit-card .unit-click-hint {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 10px;
-      font-family: var(--font-h);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(245,158,11,0.75);
-      transition: color 0.2s ease;
-    }
-
-    .unit-card:hover .unit-click-hint { color: var(--sto-gold); }
-    .unit-click-hint svg { width: 12px; height: 12px; }
-
-    /* Availability badge on card */
-    .unit-avail {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: var(--font-h);
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 100px;
-      margin-top: 6px;
-      align-self: flex-start;
-    }
-
-    .unit-avail.available {
-      color: #86EFAC;
-      background: rgba(34,197,94,0.12);
-      border: 1px solid rgba(34,197,94,0.25);
-    }
-
-    .unit-avail.limited {
-      color: #FCD34D;
-      background: rgba(245,158,11,0.12);
-      border: 1px solid rgba(245,158,11,0.28);
-    }
-
-    .unit-avail.coming-soon-badge-sm {
-      color: rgba(255,255,255,0.62);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .unit-avail-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .available .unit-avail-dot  { background: #4ADE80; }
-    .limited   .unit-avail-dot  { background: #FCD34D; animation: blink 2s ease infinite; }
-
-    /* Modal overlay */
-    .unit-modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      background: rgba(0,0,0,0.75);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      pointer-events: none;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
-    }
-
-    .unit-modal-overlay.open {
-      opacity: 1;
-      pointer-events: all;
-      visibility: visible;
-      transition-delay: 0s;
-    }
-
-    .unit-modal {
-      background: #1A1005;
-      border: 1px solid rgba(245,158,11,0.2);
-      border-radius: 20px;
-      width: 100%;
-      max-width: 620px;
-      max-height: 90vh;
-      overflow-y: auto;
-      transform: translateY(20px);
-      transition: transform 0.25s ease;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.7);
-    }
-
-    .unit-modal-overlay.open .unit-modal {
-      transform: translateY(0);
-    }
-
-    .unit-modal-photo {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 18px 18px 0 0;
-      display: block;
-    }
-
-    .unit-modal-photo-placeholder {
-      width: 100%;
-      height: 240px;
-      background: rgba(180,83,9,0.08);
-      border-radius: 18px 18px 0 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: rgba(245,158,11,0.75);
-      border-bottom: 1px solid rgba(245,158,11,0.1);
-    }
-
-    .unit-modal-photo-placeholder svg { width: 36px; height: 36px; }
-    .unit-modal-photo-placeholder span {
-      font-family: var(--font-h);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .unit-modal-body {
-      padding: 28px 32px 32px;
-    }
-
-    .unit-modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(0,0,0,0.5);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: rgba(255,255,255,0.7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-      z-index: 10;
-    }
-
-    .unit-modal-close:hover { background: rgba(0,0,0,0.8); color: #fff; }
-    .unit-modal-close svg { width: 16px; height: 16px; }
-
-    .unit-modal-wrap { position: relative; }
-
-    .unit-modal-size {
-      font-family: var(--font-h);
-      font-size: 2.6rem;
-      font-weight: 800;
-      color: var(--sto-gold);
-      letter-spacing: -0.03em;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-
-    .unit-modal-sqft {
-      font-family: var(--font-h);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(253,211,77,0.7);
-      margin-bottom: 12px;
-    }
-
-    .unit-modal-desc {
-      font-size: 0.95rem;
-      color: rgba(255,255,255,0.55);
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    .unit-modal-avail-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 22px;
-      padding: 14px 18px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 10px;
-    }
-
-    .unit-modal-avail-label {
-      font-family: var(--font-h);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: rgba(255,255,255,0.62);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      flex: 1;
-    }
-
-    .unit-modal-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 14px;
-      background: var(--sto-accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-family: var(--font-h);
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 4px 20px rgba(180,83,9,0.4);
-      transition: background 0.2s ease, transform 0.2s ease;
-      cursor: pointer;
-    }
-
-    .unit-modal-cta:hover {
-      background: #D97706;
-      transform: translateY(-1px);
-    }
-
-    .unit-modal-cta svg { width: 15px; height: 15px; }
-
     /* ── Amenities ──────────────────────────────────── */
     .amenities-grid {
       display: grid;
@@ -770,69 +529,6 @@
       font-size: 0.84rem;
       color: rgba(255,255,255,0.62);
       line-height: 1.6;
-    }
-
-    /* ── Unit sizes ─────────────────────────────────── */
-    .units-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .unit-card {
-      position: relative;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 14px;
-      padding: 32px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
-      overflow: hidden;
-    }
-
-    .unit-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(to right, var(--sto-accent), var(--sto-gold));
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .unit-card:hover {
-      border-color: rgba(245,158,11,0.28);
-      background: rgba(180,83,9,0.06);
-      transform: translateY(-3px);
-    }
-
-    .unit-card:hover::before { opacity: 1; }
-
-    .unit-size {
-      font-family: var(--font-h);
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--sto-gold);
-      letter-spacing: -0.02em;
-      line-height: 1;
-    }
-
-    .unit-sqft {
-      font-family: var(--font-h);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(253,211,77,0.7);
-    }
-
-    .unit-desc {
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.62);
-      line-height: 1.6;
-      margin-top: 4px;
     }
 
     /* ── Testimonials ───────────────────────────────── */
@@ -1054,17 +750,6 @@
       .syrasoft-frame { height: 970px; margin-top: -150px; }
     }
 
-    .unit-modal-call {
-      display: block;
-      text-align: center;
-      margin-top: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--sto-gold);
-      text-decoration: none;
-    }
-
-    .unit-modal-call:hover { text-decoration: underline; }
 
     .syrasoft-actions {
       display: flex;
@@ -1267,7 +952,6 @@
       .owner-block { grid-template-columns: 1fr; gap: 40px; }
       .section, .cta-section { padding: 64px 32px; }
       .amenities-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-      .units-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
       .testimonials-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
       .redirect-notice { margin: 0 32px 32px; }
       .footer { padding: 32px; flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -1287,9 +971,6 @@
       .owner-stat-value { font-size: 1.8rem; }
       .amenities-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
       .amenity-card { padding: 20px 16px; }
-      .units-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
-      .unit-card { padding: 24px 20px; }
-      .unit-size { font-size: 1.6rem; }
       .testimonials-grid { grid-template-columns: 1fr; }
       .google-badge { padding: 18px 20px; gap: 14px; }
       .google-rating-num { font-size: 2.4rem; }
@@ -1305,8 +986,7 @@
       .hero h1 { font-size: 1.65rem; }
       .hero-logo-main { font-size: 1.5rem; }
       .amenities-grid { grid-template-columns: 1fr; }
-      .units-grid { grid-template-columns: 1fr; }
-      .amenity-card, .unit-card { padding: 18px 16px; }
+      .amenity-card { padding: 18px 16px; }
       .section-title { font-size: 1.6rem; }
       /* Prevent iOS zoom on form inputs */
       input, select, textarea { font-size: 1rem; }
@@ -1427,13 +1107,13 @@
       </p>
 
       <div class="hero-actions">
-        <a href="#units" class="btn-primary">
+        <a href="#book-online" class="btn-primary">
           View Available Units
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
         </a>
-        <a href="#book-online" class="btn-ghost">Book Online</a>
+        <a href="tel:+17153935433" class="btn-ghost">Call to Reserve</a>
       </div>
 
     </div>
@@ -1554,81 +1234,6 @@
     </div>
   </section>
 
-  <!-- Unit Sizes -->
-  <section class="section" id="units" aria-labelledby="units-heading">
-    <div class="gold-rule" aria-hidden="true"></div>
-    <p class="section-label">Unit Sizes</p>
-    <h2 class="section-title" id="units-heading">Find the Right<br/><em>Fit</em></h2>
-    <p class="section-sub">Tap a size for details, then check live rates and availability in the booking section below.</p>
-
-    <div class="units-grid">
-
-      <div class="unit-card" onclick="openModal('5x10')" role="button" tabindex="0" aria-label="View 5 by 10 unit details">
-        <span class="unit-size">5'×10'</span>
-        <span class="unit-sqft">50 sq ft</span>
-        <p class="unit-desc">Great for boxes, small furniture, seasonal gear, and personal items.</p>
-        <span class="unit-click-hint">View Details</span>
-      </div>
-
-      <div class="unit-card" onclick="openModal('10x10')" role="button" tabindex="0" aria-label="View 10 by 10 unit details">
-        <span class="unit-size">10'×10'</span>
-        <span class="unit-sqft">100 sq ft</span>
-        <p class="unit-desc">Fits the contents of a one-bedroom apartment or a small vehicle.</p>
-        <span class="unit-click-hint">View Details</span>
-      </div>
-
-      <div class="unit-card" onclick="openModal('10x15')" role="button" tabindex="0" aria-label="View 10 by 15 unit details">
-        <span class="unit-size">10'×15'</span>
-        <span class="unit-sqft">150 sq ft</span>
-        <p class="unit-desc">Room for a one- to two-bedroom apartment or a motorcycle and gear.</p>
-        <span class="unit-click-hint">View Details</span>
-      </div>
-
-      <div class="unit-card" onclick="openModal('10x20')" role="button" tabindex="0" aria-label="View 10 by 20 unit details">
-        <span class="unit-size">10'×20'</span>
-        <span class="unit-sqft">200 sq ft</span>
-        <p class="unit-desc">Ideal for a two-bedroom home, a pickup or SUV, or equipment.</p>
-        <span class="unit-click-hint">View Details</span>
-      </div>
-
-      <div class="unit-card" onclick="openModal('10x25')" role="button" tabindex="0" aria-label="View 10 by 25 unit details">
-        <span class="unit-size">10'×25'</span>
-        <span class="unit-sqft">250 sq ft</span>
-        <p class="unit-desc">Fits a three-bedroom home or a car plus tools and equipment.</p>
-        <span class="unit-click-hint">View Details</span>
-      </div>
-
-      <div class="unit-card" onclick="openModal('10x30')" role="button" tabindex="0" aria-label="View 10 by 30 unit details">
-        <span class="unit-size">10'×30'</span>
-        <span class="unit-sqft">300 sq ft</span>
-        <p class="unit-desc">Great for a full household move, a boat, or a trailer.</p>
-        <span class="unit-click-hint">View Details</span>
-      </div>
-
-      <div class="unit-card" onclick="openModal('11x30')" role="button" tabindex="0" aria-label="View 11 by 30 unit details">
-        <span class="unit-size">11'×30'</span>
-        <span class="unit-sqft">330 sq ft</span>
-        <p class="unit-desc">A little extra width for boats, trailers, campers, or bulky equipment.</p>
-        <span class="unit-click-hint">View Details</span>
-      </div>
-
-      <div class="unit-card" onclick="openModal('12x30')" role="button" tabindex="0" aria-label="View 12 by 30 unit details">
-        <span class="unit-size">12'×30'</span>
-        <span class="unit-sqft">360 sq ft</span>
-        <p class="unit-desc">Our largest unit, with room for campers, larger boats, or inventory.</p>
-        <span class="unit-click-hint">View Details</span>
-      </div>
-
-      <div class="unit-card" onclick="openModal('outdoor')" role="button" tabindex="0" aria-label="View outdoor unit details">
-        <span class="unit-size">Outdoor</span>
-        <span class="unit-sqft">Open-air space</span>
-        <p class="unit-desc">Outdoor space for parking campers, boats, trailers, and vehicles.</p>
-        <span class="unit-click-hint">View Details</span>
-      </div>
-
-    </div>
-  </section>
-
   <!-- Syrasoft Connect — Online Booking & Availability -->
   <section class="syrasoft-section" id="book-online" aria-labelledby="syrasoft-heading">
     <div class="syrasoft-inner">
@@ -1656,28 +1261,6 @@
 
     </div>
   </section>
-
-  <!-- Unit Modal -->
-  <div class="unit-modal-overlay" id="unitModal" role="dialog" aria-modal="true" aria-label="Unit details" onclick="closeModalOutside(event)">
-    <div class="unit-modal-wrap">
-      <div class="unit-modal" id="unitModalInner">
-        <button class="unit-modal-close" onclick="closeModal()" aria-label="Close unit details">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-        <!-- Photo or placeholder injected by JS -->
-        <div id="modalPhotoArea"></div>
-        <div class="unit-modal-body">
-          <div class="unit-modal-size" id="modalSize"></div>
-          <div class="unit-modal-sqft" id="modalSqft"></div>
-          <p class="unit-modal-desc" id="modalDesc"></p>
-          <a href="#book-online" class="unit-modal-cta" onclick="goToBooking(event)">
-            Check Availability &amp; Reserve
-          </a>
-          <a href="tel:+17153935433" class="unit-modal-call">Or call 715-393-5433</a>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Testimonials -->
   <section class="section section-alt" aria-labelledby="testimonials-heading">
@@ -1860,138 +1443,6 @@
     <p class="site-credit">&copy; 2026 <a href="https://ontheglobemarketing.com" target="_blank" rel="noopener">On The Globe Marketing</a>. All rights reserved.</p>
   </footer>
 
-  <script>
-    // Unit data — swap in photo path once real unit photos are provided
-    const units = {
-      '5x10': {
-        size: "5'×10'",
-        sqft: '50 sq ft',
-        desc: 'Perfect for boxes, small furniture, seasonal items, sporting gear, and personal belongings. About the size of a large walk-in closet.',
-        photo: null
-      },
-      '10x10': {
-        size: "10'×10'",
-        sqft: '100 sq ft',
-        desc: 'Comfortably holds the contents of a one-bedroom apartment, a small vehicle, or contractor equipment and tools.',
-        photo: null
-      },
-      '10x15': {
-        size: "10'×15'",
-        sqft: '150 sq ft',
-        desc: 'Room for the contents of a one- to two-bedroom apartment, or a motorcycle with extra gear and seasonal items.',
-        photo: null
-      },
-      '10x20': {
-        size: "10'×20'",
-        sqft: '200 sq ft',
-        desc: 'Fits a two- to three-bedroom home, a full-size pickup or SUV, or a large collection of tools and equipment.',
-        photo: null
-      },
-      '10x25': {
-        size: "10'×25'",
-        sqft: '250 sq ft',
-        desc: 'Plenty of space for a three-bedroom home, or a car with room left over for tools, equipment, or furniture.',
-        photo: null
-      },
-      '10x30': {
-        size: "10'×30'",
-        sqft: '300 sq ft',
-        desc: 'Great for a full household move, a boat, or a trailer, with drive-up access for easy loading.',
-        photo: null
-      },
-      '11x30': {
-        size: "11'×30'",
-        sqft: '330 sq ft',
-        desc: "A little extra width over our 10'×30' for boats, trailers, campers, or bulky equipment.",
-        photo: null
-      },
-      '12x30': {
-        size: "12'×30'",
-        sqft: '360 sq ft',
-        desc: 'Our largest unit, with room for campers, larger boats, commercial inventory, or a vehicle plus equipment.',
-        photo: null
-      },
-      'outdoor': {
-        size: 'Outdoor',
-        sqft: 'Open-air space',
-        desc: 'Outdoor space for parking campers, boats, trailers, and vehicles.',
-        photo: null
-      }
-    };
-
-    let modalOpener = null;
-
-    function openModal(id) {
-      const u = units[id];
-      if (!u) return;
-      modalOpener = document.activeElement;
-
-      // Photo or placeholder
-      const photoArea = document.getElementById('modalPhotoArea');
-      if (u.photo) {
-        photoArea.innerHTML = `<img class="unit-modal-photo" src="${u.photo}" alt="${u.size} storage unit" />`;
-      } else {
-        photoArea.innerHTML = `
-          <div class="unit-modal-photo-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
-              <polyline points="21 15 16 10 5 21"/>
-            </svg>
-            <span>Unit photo coming soon</span>
-          </div>`;
-      }
-
-      document.getElementById('modalSize').textContent = u.size;
-      document.getElementById('modalSqft').textContent = u.sqft;
-      document.getElementById('modalDesc').textContent = u.desc;
-
-      document.getElementById('unitModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-      document.querySelector('.unit-modal-close').focus();
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('unitModal');
-      if (!modal.classList.contains('open')) return;
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-      if (modalOpener) modalOpener.focus();
-      modalOpener = null;
-    }
-
-    function goToBooking(e) {
-      e.preventDefault();
-      modalOpener = null;
-      closeModal();
-      document.getElementById('book-online').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function closeModalOutside(e) {
-      if (e.target === document.getElementById('unitModal')) closeModal();
-    }
-
-    // Keyboard support: Enter/Space on unit cards, Escape to close
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModal();
-      // Keep Tab focus inside the open modal
-      const modal = document.getElementById('unitModal');
-      if (e.key === 'Tab' && modal.classList.contains('open')) {
-        const items = modal.querySelectorAll('button, a[href]');
-        const first = items[0], last = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
-
-    document.querySelectorAll('.unit-card').forEach(card => {
-      card.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          card.click();
-        }
-      });
-    });
-  </script>
   <script src="motion.js"></script>
 </body>
 </html>
