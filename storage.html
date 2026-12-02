@@ -1035,6 +1035,7 @@
 
     /* The container that receives the Syrasoft embed */
     .syrasoft-embed-wrap {
+      container-type: inline-size;
       background: #fff;
       border: 1px solid rgba(253,211,77,0.15);
       border-radius: 16px;
@@ -1044,9 +1045,26 @@
     .syrasoft-frame {
       display: block;
       width: 100%;
-      height: 820px;
+      height: 930px;
+      margin-top: -110px;
       border: 0;
     }
+
+    @container (min-width: 992px) {
+      .syrasoft-frame { height: 970px; margin-top: -150px; }
+    }
+
+    .unit-modal-call {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--sto-gold);
+      text-decoration: none;
+    }
+
+    .unit-modal-call:hover { text-decoration: underline; }
 
     .syrasoft-actions {
       display: flex;
@@ -1058,7 +1076,7 @@
 
     @media (max-width: 680px) {
       .syrasoft-section { padding: 56px 16px; }
-      .syrasoft-frame { height: 680px; }
+      .syrasoft-frame { height: 790px; }
       .syrasoft-actions { flex-direction: column; }
       .syrasoft-actions a { justify-content: center; }
     }
@@ -1405,7 +1423,7 @@
       </h1>
 
       <p class="hero-sub">
-        Family-owned and locally operated on the West Side of Wausau. Units ranging from 5'×10' up to 10'×40' — all under 24/7 surveillance with asphalt driveways kept year-round.
+        Family-owned and locally operated on the West Side of Wausau. Units from 5'×10' up to 12'×30', plus outdoor parking — all under 24/7 surveillance with asphalt driveways kept year-round.
       </p>
 
       <div class="hero-actions">
@@ -1427,7 +1445,7 @@
 
       <div class="owner-quote">
         <p>
-          "We are Wausau's finest <strong>locally family owned</strong> storage facility conveniently located on the West side of Wausau in the Stettin area. We offer secure storage ranging from <strong>5'×10' up to 10'×40'</strong>. All of our units are under surveillance. Our driveways are all asphalt and well kept year round. <strong>Call today to reserve your spot.</strong>"
+          "We are Wausau's finest <strong>locally family owned</strong> storage facility conveniently located on the West side of Wausau in the Stettin area. We offer secure storage ranging from <strong>5'×10' up to 12'×30'</strong>. All of our units are under surveillance. Our driveways are all asphalt and well kept year round. <strong>Call today to reserve your spot.</strong>"
         </p>
         <div class="owner-attr">
           <div class="owner-attr-line"></div>
@@ -1441,7 +1459,7 @@
             <span class="owner-stat-label">Smallest unit</span>
           </div>
           <div class="owner-stat-mini">
-            <span class="owner-stat-value">10'×40'</span>
+            <span class="owner-stat-value">12'×30'</span>
             <span class="owner-stat-label">Largest unit</span>
           </div>
           <div class="owner-stat-mini">
@@ -1541,7 +1559,7 @@
     <div class="gold-rule" aria-hidden="true"></div>
     <p class="section-label">Unit Sizes</p>
     <h2 class="section-title" id="units-heading">Find the Right<br/><em>Fit</em></h2>
-    <p class="section-sub">Click any unit to see details, photos, and availability. Call <a href="tel:+17153935433" style="color:var(--sto-gold);text-decoration:none;font-weight:600;">715-393-5433</a> to reserve your spot.</p>
+    <p class="section-sub">Tap a size for details, then check live rates and availability in the booking section below.</p>
 
     <div class="units-grid">
 
@@ -1549,56 +1567,92 @@
         <span class="unit-size">5'×10'</span>
         <span class="unit-sqft">50 sq ft</span>
         <p class="unit-desc">Great for boxes, small furniture, seasonal gear, and personal items.</p>
-        <span class="unit-avail available"><span class="unit-avail-dot"></span>Available</span>
-        <span class="unit-click-hint">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          View Details &amp; Photo
-        </span>
+        <span class="unit-click-hint">View Details</span>
       </div>
 
       <div class="unit-card" onclick="openModal('10x10')" role="button" tabindex="0" aria-label="View 10 by 10 unit details">
         <span class="unit-size">10'×10'</span>
         <span class="unit-sqft">100 sq ft</span>
         <p class="unit-desc">Fits the contents of a one-bedroom apartment or a small vehicle.</p>
-        <span class="unit-avail available"><span class="unit-avail-dot"></span>Available</span>
-        <span class="unit-click-hint">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          View Details &amp; Photo
-        </span>
+        <span class="unit-click-hint">View Details</span>
+      </div>
+
+      <div class="unit-card" onclick="openModal('10x15')" role="button" tabindex="0" aria-label="View 10 by 15 unit details">
+        <span class="unit-size">10'×15'</span>
+        <span class="unit-sqft">150 sq ft</span>
+        <p class="unit-desc">Room for a one- to two-bedroom apartment or a motorcycle and gear.</p>
+        <span class="unit-click-hint">View Details</span>
       </div>
 
       <div class="unit-card" onclick="openModal('10x20')" role="button" tabindex="0" aria-label="View 10 by 20 unit details">
         <span class="unit-size">10'×20'</span>
         <span class="unit-sqft">200 sq ft</span>
-        <p class="unit-desc">Ideal for two-bedroom household contents, vehicles, or contractor equipment.</p>
-        <span class="unit-avail limited"><span class="unit-avail-dot"></span>Limited</span>
-        <span class="unit-click-hint">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          View Details &amp; Photo
-        </span>
+        <p class="unit-desc">Ideal for a two-bedroom home, a pickup or SUV, or equipment.</p>
+        <span class="unit-click-hint">View Details</span>
+      </div>
+
+      <div class="unit-card" onclick="openModal('10x25')" role="button" tabindex="0" aria-label="View 10 by 25 unit details">
+        <span class="unit-size">10'×25'</span>
+        <span class="unit-sqft">250 sq ft</span>
+        <p class="unit-desc">Fits a three-bedroom home or a car plus tools and equipment.</p>
+        <span class="unit-click-hint">View Details</span>
       </div>
 
       <div class="unit-card" onclick="openModal('10x30')" role="button" tabindex="0" aria-label="View 10 by 30 unit details">
         <span class="unit-size">10'×30'</span>
         <span class="unit-sqft">300 sq ft</span>
-        <p class="unit-desc">Fits larger vehicles, RVs, boats, or a full household during a move.</p>
-        <span class="unit-avail available"><span class="unit-avail-dot"></span>Available</span>
-        <span class="unit-click-hint">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          View Details &amp; Photo
-        </span>
+        <p class="unit-desc">Great for a full household move, a boat, or a trailer.</p>
+        <span class="unit-click-hint">View Details</span>
       </div>
 
-      <div class="unit-card" onclick="openModal('10x40')" role="button" tabindex="0" aria-label="View 10 by 40 unit details">
-        <span class="unit-size">10'×40'</span>
-        <span class="unit-sqft">400 sq ft</span>
-        <p class="unit-desc">Our largest unit — perfect for commercial storage, semis, or oversized equipment.</p>
-        <span class="unit-avail available"><span class="unit-avail-dot"></span>Available</span>
-        <span class="unit-click-hint">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          View Details &amp; Photo
-        </span>
+      <div class="unit-card" onclick="openModal('11x30')" role="button" tabindex="0" aria-label="View 11 by 30 unit details">
+        <span class="unit-size">11'×30'</span>
+        <span class="unit-sqft">330 sq ft</span>
+        <p class="unit-desc">A little extra width for boats, trailers, campers, or bulky equipment.</p>
+        <span class="unit-click-hint">View Details</span>
       </div>
+
+      <div class="unit-card" onclick="openModal('12x30')" role="button" tabindex="0" aria-label="View 12 by 30 unit details">
+        <span class="unit-size">12'×30'</span>
+        <span class="unit-sqft">360 sq ft</span>
+        <p class="unit-desc">Our largest unit, with room for campers, larger boats, or inventory.</p>
+        <span class="unit-click-hint">View Details</span>
+      </div>
+
+      <div class="unit-card" onclick="openModal('outdoor')" role="button" tabindex="0" aria-label="View outdoor unit details">
+        <span class="unit-size">Outdoor</span>
+        <span class="unit-sqft">Open-air space</span>
+        <p class="unit-desc">Outdoor space for parking campers, boats, trailers, and vehicles.</p>
+        <span class="unit-click-hint">View Details</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Syrasoft Connect — Online Booking & Availability -->
+  <section class="syrasoft-section" id="book-online" aria-labelledby="syrasoft-heading">
+    <div class="syrasoft-inner">
+
+      <div class="syrasoft-header">
+        <span class="syrasoft-label">Online Booking</span>
+        <h2 class="syrasoft-title" id="syrasoft-heading">Check Availability &amp;<br/><em>Reserve Online</em></h2>
+        <p class="syrasoft-sub">See live rates and open units, then reserve or rent online. Current tenants can pay rent or set up autopay.</p>
+      </div>
+
+      <!-- Syrasoft Internet Manager (SIM) for Stewart Ave Storage -->
+      <div class="syrasoft-embed-wrap">
+        <iframe class="syrasoft-frame"
+                src="https://stewart-avenue-27918-lite.netlify.app/wisconsin/wausau/view-rates"
+                title="Stewart Ave Storage unit rates, availability and online rental"
+                loading="lazy"></iframe>
+      </div>
+
+      <div class="syrasoft-actions">
+        <a href="https://stewart-avenue-27918-lite.netlify.app/pay-rent" class="btn-primary" target="_blank" rel="noopener">Pay Rent / Auto Pay</a>
+        <a href="https://stewart-avenue-27918-lite.netlify.app/wisconsin/wausau/view-rates" class="btn-ghost" target="_blank" rel="noopener">Open Booking in a New Tab</a>
+      </div>
+
+      <p class="syrasoft-powered">Powered by <a href="https://www.syrasoft.com" target="_blank" rel="noopener">Syrasoft Connect</a></p>
 
     </div>
   </section>
@@ -1616,14 +1670,10 @@
           <div class="unit-modal-size" id="modalSize"></div>
           <div class="unit-modal-sqft" id="modalSqft"></div>
           <p class="unit-modal-desc" id="modalDesc"></p>
-          <div class="unit-modal-avail-row">
-            <span class="unit-modal-avail-label">Availability</span>
-            <span id="modalAvail"></span>
-          </div>
-          <a href="tel:+17153935433" class="unit-modal-cta">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.19 6.19l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            Call to Reserve — 715-393-5433
+          <a href="#book-online" class="unit-modal-cta" onclick="goToBooking(event)">
+            Check Availability &amp; Reserve
           </a>
+          <a href="tel:+17153935433" class="unit-modal-call">Or call 715-393-5433</a>
         </div>
       </div>
     </div>
@@ -1764,33 +1814,6 @@
     </div>
   </section>
 
-  <!-- Syrasoft Connect — Online Booking & Availability -->
-  <section class="syrasoft-section" id="book-online" aria-labelledby="syrasoft-heading">
-    <div class="syrasoft-inner">
-
-      <div class="syrasoft-header">
-        <span class="syrasoft-label">Online Booking</span>
-        <h2 class="syrasoft-title" id="syrasoft-heading">Check Availability &amp;<br/><em>Reserve Online</em></h2>
-        <p class="syrasoft-sub">See live rates and open units, then reserve or rent online. Current tenants can pay rent or set up autopay.</p>
-      </div>
-
-      <!-- Syrasoft Internet Manager (SIM) for Stewart Ave Storage -->
-      <div class="syrasoft-embed-wrap">
-        <iframe class="syrasoft-frame"
-                src="https://stewart-avenue-27918-lite.netlify.app/wisconsin/wausau/view-rates"
-                title="Stewart Ave Storage unit rates, availability and online rental"
-                loading="lazy"></iframe>
-      </div>
-
-      <div class="syrasoft-actions">
-        <a href="https://stewart-avenue-27918-lite.netlify.app/pay-rent" class="btn-primary" target="_blank" rel="noopener">Pay Rent / Auto Pay</a>
-        <a href="https://stewart-avenue-27918-lite.netlify.app/wisconsin/wausau/view-rates" class="btn-ghost" target="_blank" rel="noopener">Open Booking in a New Tab</a>
-      </div>
-
-      <p class="syrasoft-powered">Powered by <a href="https://www.syrasoft.com" target="_blank" rel="noopener">Syrasoft Connect</a></p>
-
-    </div>
-  </section>
 
   <!-- CTA -->
   <section class="cta-section" id="contact" aria-labelledby="cta-heading">
@@ -1844,41 +1867,55 @@
         size: "5'×10'",
         sqft: '50 sq ft',
         desc: 'Perfect for boxes, small furniture, seasonal items, sporting gear, and personal belongings. About the size of a large walk-in closet.',
-        avail: 'available',
-        availText: 'Available',
-        photo: null  // Replace with: 'assets/unit-5x10.jpg'
+        photo: null
       },
       '10x10': {
         size: "10'×10'",
         sqft: '100 sq ft',
-        desc: 'Comfortably holds the contents of a one-bedroom apartment, small vehicle, or contractor equipment and tools.',
-        avail: 'available',
-        availText: 'Available',
-        photo: null  // Replace with: 'assets/unit-10x10.jpg'
+        desc: 'Comfortably holds the contents of a one-bedroom apartment, a small vehicle, or contractor equipment and tools.',
+        photo: null
+      },
+      '10x15': {
+        size: "10'×15'",
+        sqft: '150 sq ft',
+        desc: 'Room for the contents of a one- to two-bedroom apartment, or a motorcycle with extra gear and seasonal items.',
+        photo: null
       },
       '10x20': {
         size: "10'×20'",
         sqft: '200 sq ft',
-        desc: 'Fits a two or three-bedroom home, full-size pickup or SUV, or a large collection of equipment. One of our most popular sizes.',
-        avail: 'limited',
-        availText: 'Limited — Call Soon',
-        photo: null  // Replace with: 'assets/unit-10x20.jpg'
+        desc: 'Fits a two- to three-bedroom home, a full-size pickup or SUV, or a large collection of tools and equipment.',
+        photo: null
+      },
+      '10x25': {
+        size: "10'×25'",
+        sqft: '250 sq ft',
+        desc: 'Plenty of space for a three-bedroom home, or a car with room left over for tools, equipment, or furniture.',
+        photo: null
       },
       '10x30': {
         size: "10'×30'",
         sqft: '300 sq ft',
-        desc: 'Great for RVs, boats, trailers, or a large household move. Plenty of room for oversized items with drive-up access.',
-        avail: 'available',
-        availText: 'Available',
-        photo: null  // Replace with: 'assets/unit-10x30.jpg'
+        desc: 'Great for a full household move, a boat, or a trailer, with drive-up access for easy loading.',
+        photo: null
       },
-      '10x40': {
-        size: "10'×40'",
-        sqft: '400 sq ft',
-        desc: 'Our largest unit. Ideal for commercial inventory, semi trucks, large equipment, or multiple vehicles. Maximum storage capacity.',
-        avail: 'available',
-        availText: 'Available',
-        photo: null  // Replace with: 'assets/unit-10x40.jpg'
+      '11x30': {
+        size: "11'×30'",
+        sqft: '330 sq ft',
+        desc: "A little extra width over our 10'×30' for boats, trailers, campers, or bulky equipment.",
+        photo: null
+      },
+      '12x30': {
+        size: "12'×30'",
+        sqft: '360 sq ft',
+        desc: 'Our largest unit, with room for campers, larger boats, commercial inventory, or a vehicle plus equipment.',
+        photo: null
+      },
+      'outdoor': {
+        size: 'Outdoor',
+        sqft: 'Open-air space',
+        desc: 'Outdoor space for parking campers, boats, trailers, and vehicles.',
+        photo: null
       }
     };
 
@@ -1908,10 +1945,6 @@
       document.getElementById('modalSqft').textContent = u.sqft;
       document.getElementById('modalDesc').textContent = u.desc;
 
-      const availEl = document.getElementById('modalAvail');
-      availEl.className = 'unit-avail ' + u.avail;
-      availEl.innerHTML = `<span class="unit-avail-dot"></span>${u.availText}`;
-
       document.getElementById('unitModal').classList.add('open');
       document.body.style.overflow = 'hidden';
       document.querySelector('.unit-modal-close').focus();
@@ -1924,6 +1957,13 @@
       document.body.style.overflow = '';
       if (modalOpener) modalOpener.focus();
       modalOpener = null;
+    }
+
+    function goToBooking(e) {
+      e.preventDefault();
+      modalOpener = null;
+      closeModal();
+      document.getElementById('book-online').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function closeModalOutside(e) {
